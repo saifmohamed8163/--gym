@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>𝗚𝗬𝗠 𝗕𝗘𝗔𝗦𝗧 𝗠𝗢𝗗𝗘</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #0b0d17, #1a1e2b, #0f1a2f, #1e2a3a);
+            background-size: 400% 400%;
+            animation: gradientBG 8s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.5s;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+       
+        .login-box {
+            width: 400px;
+            background: rgba(18, 22, 35, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 170, 0.2);
+            padding: 40px 35px;
+            border-radius: 40px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 255, 200, 0.1) inset;
+            animation: floatIn 0.9s cubic-bezier(0.23, 1, 0.32, 1), borderPulse 3s ease infinite;
+        }
+
+        .login-box h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(130deg, #c0ffb0, #a0ffd0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px #00ffc3;
+            animation: textPulse 3s ease infinite;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 16px 18px;
+            margin: 12px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(0, 255, 200, 0.2);
+            border-radius: 50px;
+            font-size: 1rem;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+            animation: borderPulse 4s ease infinite;
+        }
+
+        .login-box input:focus {
+            border-color: #00ffaa;
+            box-shadow: 0 0 20px #00ffaa40, 0 0 5px #00ffaa inset;
+            background: rgba(0, 0, 0, 0.5);
+            animation: none;
+        }
+
+        .login-box input::placeholder {
+            color: #8892b0;
+            font-weight: 400;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(145deg, #00e6b0, #00b894);
+            color: #111;
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px #00ffaa40, 0 0 30px #00ffaa20;
+            transition: 0.25s;
+            animation: buttonPulse 3s ease infinite;
+        }
+
+        .login-box button:hover {
+            transform: scale(1.04) translateY(-4px);
+            background: linear-gradient(145deg, #00ffbb, #00e6a0);
+            box-shadow: 0 20px 30px #00ffaa80, 0 0 50px #aaffdd;
+            animation: none;
+        }
+
+        
+        #main {
+            display: none;
+            width: 95%;
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            animation: fadeGlow 1.2s, borderPulse 4s ease infinite;
+        }
+
+        
+        #welcome {
+            font-size: 4rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #00ffaa, #aaffdd, #00ffaa, #70ffd0, #00ffaa);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientMove 5s ease infinite, slideGlow 1s, textPulse 3s ease infinite;
+            text-shadow: 0 0 30px #00ffb3;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        
+        .big-text {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            width: 85%;
+            margin: 30px auto;
+            color: #ccddee;
+            background: rgba(10, 20, 30, 0.5);
+            padding: 35px;
+            border-radius: 80px;
+            border-left: 7px solid #00ffc3;
+            border-right: 7px solid #00ffc3;
+            box-shadow: 0 30px 40px -20px black;
+            backdrop-filter: blur(4px);
+            text-align: left;
+        }
+
+        .highlight {
+            color: #00ffb3;
+            font-weight: 800;
+            text-shadow: 0 0 15px cyan;
+            border-bottom: 2px dashed #aaffdd;
+        }
+
+       
+        .media-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 50px 0;
+        }
+
+        .combined-card {
+            max-width: 900px;
+            width: 100%;
+            background: #11161f;
+            padding: 35px;
+            border-radius: 60px;
+            box-shadow: 0 30px 50px black;
+            border: 1px solid #334e68;
+            transition: 0.4s;
+            animation: cardPulse 4s ease infinite;
+        }
+
+        .combined-card:hover {
+            border-color: #00ffaa;
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 0 70px #00ffaa80;
+            animation: none;
+        }
+
+        .combined-card h2 {
+            color: #aaffdd;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px #00ffaa;
+            animation: textPulse 3s ease infinite;
+        }
+
+        .combined-card .image-section {
+            margin-bottom: 40px;
+        }
+
+        .combined-card .video-section {
+            margin-top: 20px;
+        }
+
+        .combined-card img {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 40px;
+            display: block;
+            box-shadow: 0 25px 35px rgba(0, 0, 0, 0.9);
+            border: 3px solid rgba(0, 255, 170, 0.2);
+            transition: 0.3s;
+        }
+
+        .combined-card video {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            border-radius: 40px;
+            display: block;
+            box-shadow: 0 25px 35px rgba(0, 0, 0, 0.9);
+            border: 3px solid rgba(0, 255, 170, 0.2);
+            transition: 0.3s;
+        }
+
+        .combined-card img:hover, .combined-card video:hover {
+            border-color: #00ffaa;
+            box-shadow: 0 0 40px #00ffaa;
+        }
+
+        .combined-card .section-title {
+            color: #aaffdd;
+            font-size: 2rem;
+            margin: 25px 0 15px 0;
+            text-align: center;
+            opacity: 0.9;
+            animation: textPulse 4s ease infinite;
+        }
+
+        
+        .schedule {
+            margin: 60px auto 30px;
+            max-width: 800px;
+        }
+
+        .schedule h2 {
+            color: #aaffdd;
+            font-size: 3rem;
+            margin: 40px 0 20px;
+            text-align: center;
+            animation: textPulse 3s ease infinite;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 15px;
+            background: transparent;
+        }
+
+        th {
+            background: #1c2c3a;
+            color: #00ffcc;
+            font-size: 1.8rem;
+            padding: 20px;
+            border-radius: 60px 60px 20px 20px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            box-shadow: 0 0 20px #00ffaa30;
+            animation: thPulse 3s ease infinite;
+        }
+
+        td {
+            background: rgba(20, 30, 44, 0.8);
+            color: white;
+            padding: 18px 30px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            box-shadow: 0 8px 0 #0f1a24;
+            transition: 0.2s;
+            border: 1px solid #2b4b5c;
+            animation: borderPulse 5s ease infinite;
+        }
+
+        td:first-child {
+            font-weight: 700;
+            color: #baffdd;
+        }
+
+        tr:hover td {
+            background: #1e3347;
+            box-shadow: 0 0 20px #00ffaa60, 0 8px 0 #0b1a1f;
+            border-color: #00ffbb;
+            animation: none;
+        }
+
+        
+        .social-section {
+            margin-top: 60px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .social-section h3 {
+            color: #aaffdd;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px #00ffaa;
+            animation: textPulse 3s ease infinite;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(20, 30, 44, 0.8);
+            border: 2px solid #00ffaa;
+            box-shadow: 0 0 20px #00ffaa60;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            animation: iconPulse 3s ease infinite;
+        }
+
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #00ffaa80, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 0;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-15px) scale(1.2);
+            border-color: #ffffff;
+            box-shadow: 0 0 40px #00ffaa, 0 0 80px #00ffaa40;
+            animation: none;
+        }
+
+        .social-icon:hover::before {
+            opacity: 0.3;
+        }
+
+        .social-icon svg {
+            width: 45px;
+            height: 45px;
+            fill: #00ffaa;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+            animation: svgPulse 3s ease infinite;
+        }
+
+        .social-icon:hover svg {
+            fill: #ffffff;
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 15px #ffffff);
+            animation: none;
+        }
+
+        
+        .social-icon.facebook:hover {
+            background: #1877f2;
+            border-color: #ffffff;
+        }
+
+        .social-icon.instagram:hover {
+            background: radial-gradient(circle at 30% 30%, #fdf497, #fd5949, #d6249f, #285AEB);
+            border-color: #ffffff;
+        }
+
+        .social-icon.tiktok:hover {
+            background: #000000;
+            border-color: #00ffaa;
+            box-shadow: 0 0 40px #00ffaa, 0 0 80px #ff0050;
+        }
+
+        .social-icon.tiktok:hover svg {
+            fill: #ffffff;
+        }
+
+        
+        @keyframes textPulse {
+            0% { text-shadow: 0 0 10px #00ffaa, 0 0 20px #00ffaa; opacity: 1; }
+            50% { text-shadow: 0 0 25px #00ffaa, 0 0 40px #00ffaa, 0 0 60px #00ffaa; opacity: 0.9; }
+            100% { text-shadow: 0 0 10px #00ffaa, 0 0 20px #00ffaa; opacity: 1; }
+        }
+
+        @keyframes borderPulse {
+            0% { border-color: rgba(0, 255, 170, 0.3); box-shadow: 0 0 15px rgba(0, 255, 170, 0.3); }
+            50% { border-color: rgba(0, 255, 170, 0.8); box-shadow: 0 0 30px rgba(0, 255, 170, 0.6); }
+            100% { border-color: rgba(0, 255, 170, 0.3); box-shadow: 0 0 15px rgba(0, 255, 170, 0.3); }
+        }
+
+        @keyframes buttonPulse {
+            0% { box-shadow: 0 10px 25px #00ffaa40, 0 0 30px #00ffaa20; }
+            50% { box-shadow: 0 15px 35px #00ffaa80, 0 0 50px #00ffaa60; }
+            100% { box-shadow: 0 10px 25px #00ffaa40, 0 0 30px #00ffaa20; }
+        }
+
+        @keyframes cardPulse {
+            0% { border-color: #334e68; box-shadow: 0 30px 50px black; }
+            50% { border-color: #00ffaa; box-shadow: 0 30px 60px #00ffaa40; }
+            100% { border-color: #334e68; box-shadow: 0 30px 50px black; }
+        }
+
+        @keyframes thPulse {
+            0% { box-shadow: 0 0 20px #00ffaa30; }
+            50% { box-shadow: 0 0 40px #00ffaa80; }
+            100% { box-shadow: 0 0 20px #00ffaa30; }
+        }
+
+        @keyframes iconPulse {
+            0% { box-shadow: 0 0 20px #00ffaa60; }
+            50% { box-shadow: 0 0 35px #00ffaa, 0 0 50px #00ffaa80; }
+            100% { box-shadow: 0 0 20px #00ffaa60; }
+        }
+
+        @keyframes svgPulse {
+            0% { filter: drop-shadow(0 0 5px #00ffaa); }
+            50% { filter: drop-shadow(0 0 15px #00ffaa); }
+            100% { filter: drop-shadow(0 0 5px #00ffaa); }
+        }
+
+       
+        @keyframes floatIn {
+            0% { opacity: 0; transform: translateY(70px) scale(0.92); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes fadeGlow {
+            0% { opacity: 0; box-shadow: 0 0 0 #00ffaa; }
+            50% { opacity: 0.8; box-shadow: 0 0 40px #00ffaa; }
+        }
+
+        @keyframes slideGlow {
+            0% { transform: translateY(-50px); opacity: 0; text-shadow: 0 0 0 #00ffaa; }
+            100% { transform: translateY(0); opacity: 1; text-shadow: 0 0 30px #aaffdd; }
+        }
+
+        
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: #0b121c; }
+        ::-webkit-scrollbar-thumb { background: #2c5364; border-radius: 20px; border: 2px solid #00ffaa; }
+    </style>
+</head>
+<body>
+
+   
+    <div class="login-box" id="login">
+        <h2>⚡ IRON GATE ⚡</h2>
+        <form onsubmit="enterSite(event)">
+            <input type="text" id="name" placeholder="Your Real Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="password" placeholder="Your Password" required>
+            <input type="number" placeholder="Your Age (for the challenge)" required>
+            <button type="submit">ENTER & BREAK LIMITS</button>
+        </form>
+    </div>
+
+    
+    <div id="main">
+        <h1 id="welcome"></h1>
+
+       
+        <p class="big-text">
+            The <span class="highlight">𝑮𝒀𝑴</span> 𝑰𝑺𝑵'𝑻 𝑱𝑼𝑺𝑻 𝑨 𝑷𝑳𝑨𝑪𝑬 — 𝑰𝑻'𝑺 𝑨 𝑭𝑨𝑪𝑻𝑶𝑹𝒀 𝑭𝑶𝑹 𝑩𝑼𝑰𝑳𝑫𝑰𝑵𝑮 𝑪𝑯𝑨𝑴𝑷𝑰𝑶𝑵𝑺.  
+            𝑬𝑽𝑬𝑹𝒀 𝑴𝑼𝑺𝑪𝑳𝑬 𝑯𝑬𝑹𝑬 𝑯𝑨𝑺 𝑨 𝑺𝑻𝑶𝑹𝒀, 𝑨𝑵𝑫 𝑬𝑽𝑬𝑹𝒀 𝑫𝑹𝑶𝑷 𝑶𝑭 𝑺𝑾𝑬𝑨𝑻 𝑷𝑹𝑶𝑽𝑬𝑺 𝒀𝑶𝑼'𝑹𝑬
+            <span class="highlight">𝑳𝑰𝑽𝑰𝑵𝑮 𝑹𝑰𝑮𝑯𝑻</span>.  
+            𝒀𝑶𝑼'𝑳𝑳 𝑩𝑼𝑰𝑳𝑫 𝑨 <span class="highlight">𝑺𝑻𝑬𝑬𝑳 𝑩𝑶𝑫𝒀</span>, 𝑩𝑶𝑶𝑺𝑻 𝒀𝑶𝑼𝑹  
+            <span class="highlight">𝑺𝑻𝑹𝑬𝑵𝑮𝑻𝑯</span>, 𝑨𝑵𝑫 𝑳𝑬𝑽𝑬𝑳 𝑼𝑷 𝒀𝑶𝑼𝑹
+            <span class="highlight">𝑫𝑰𝑺𝑪𝑰𝑷𝑳𝑰𝑵𝑬</span>.  
+            𝑻𝑯𝑬 𝑺𝑬𝑪𝑹𝑬𝑻 𝑰𝑺𝑵'𝑻 𝑳𝑰𝑭𝑻𝑰𝑵𝑮 𝑯𝑬𝑨𝑽𝒀 — 𝑰𝑻'𝑺 𝑨𝑩𝑶𝑼𝑻 
+            <span class="highlight">𝑪𝑶𝑵𝑺𝑰𝑺𝑻𝑬𝑵𝑪𝒀</span>.  
+           𝑬𝑽𝑬𝑹𝒀 𝑾𝑬𝑬𝑲 𝑾𝑹𝑰𝑻𝑬𝑺 𝑨 𝑵𝑬𝑾 𝑪𝑯𝑨𝑷𝑻𝑬𝑹 𝑰𝑵 𝒀𝑶𝑼𝑹
+            <span class="highlight">𝑪𝑹𝑨𝒁𝒀 𝑻𝑹𝑨𝑵𝑺𝑭𝑶𝑹𝑴𝑨𝑻𝑰𝑶𝑵</span>.
+        </p>
+
+       
+        <div class="media-container">
+            <div class="combined-card">
+                <h2>🔥 IRON TEMPLE 🔥</h2>
+                
+                
+                <div class="image-section">
+                    <div class="section-title">📸 𝐆𝐘𝐌 𝐕𝐈𝐁𝐄𝐒</div>
+                    <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f" alt="Gym Image">
+                </div>
+                
+                
+                <div class="video-section">
+                    <div class="section-title">🎬 𝐆𝐘𝐌 𝐌𝐎𝐓𝐈𝐕𝐀𝐓𝐈𝐎𝐍</div>
+                    <video width="100%" controls>
+                        <source src="c:\Users\saifs\Downloads\a Cinematic Fitness Video...SONY FX6.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </div>
+
+        <div class="schedule">
+            <h2>⚙️ 𝐖𝐄𝐄𝐊𝐋𝐘 𝐒𝐏𝐋𝐈𝐓⚙️</h2>
+            <table>
+                <tr><th colspan="2">WARRIOR SPLIT</th></tr>
+                <tr><td>Monday</td><td>Chest + Triceps</td></tr>
+                <tr><td>Tuesday</td><td>Back + Biceps</td></tr>
+                <tr><td>Wednesday</td><td>Rest (Recovery)</td></tr>
+                <tr><td>Thursday</td><td>Legs + Shoulders</td></tr>
+                <tr><td>Friday</td><td>Arms + Finishers</td></tr>
+            </table>
+        </div>
+
+        
+        <div class="social-section">
+            <h3>𝗠𝗬 𝗣𝗔𝗚𝗘𝗦</h3>
+            <div class="social-icons">
+                
+                <a href="https://www.facebook.com/share/1Av37AR5WP/?mibextid=wwXIfr" class="social-icon facebook" target="_blank">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96C18.34 21.21 22 17.06 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/>
+                    </svg>
+                </a>
+                
+                
+                <a href="https://www.instagram.com/_sefov_?igsh=MTd3c2NmNDkzdnNwaA%3D%3D&utm_source=qr" class="social-icon instagram" target="_blank">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2C22 19.4 19.4 22 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2ZM7.6 4C5.6 4 4 5.6 4 7.6V16.4C4 18.4 5.6 20 7.6 20H16.4C18.4 20 20 18.4 20 16.4V7.6C20 5.6 18.4 4 16.4 4H7.6ZM17.2 6.5C17.8 6.5 18.2 6.9 18.2 7.5C18.2 8.1 17.8 8.5 17.2 8.5C16.6 8.5 16.2 8.1 16.2 7.5C16.2 6.9 16.6 6.5 17.2 6.5ZM12 7.5C14.5 7.5 16.5 9.5 16.5 12C16.5 14.5 14.5 16.5 12 16.5C9.5 16.5 7.5 14.5 7.5 12C7.5 9.5 9.5 7.5 12 7.5ZM12 9.5C10.6 9.5 9.5 10.6 9.5 12C9.5 13.4 10.6 14.5 12 14.5C13.4 14.5 14.5 13.4 14.5 12C14.5 10.6 13.4 9.5 12 9.5Z"/>
+                    </svg>
+                </a>
+                
+               
+                <a href="https://www.tiktok.com/@sika__6?_r=1&_t=ZS-94MvxN6Cp3X" class="social-icon tiktok" target="_blank">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function enterSite(e) {
+            e.preventDefault();
+            let name = document.getElementById("name").value;
+
+           
+            document.getElementById("login").style.display = "none";
+            document.getElementById("main").style.display = "block";
+
+            
+            document.getElementById("welcome").innerText = "💪🏋️ WELCOME, CHAMP " + name + "!";
+
+            
+            document.body.style.background = "linear-gradient(-45deg, #0a0c14, #141b26, #0c1727, #1a2535)";
+            document.body.style.backgroundSize = "400% 400%";
+            document.body.style.animation = "gradientBG 8s ease infinite";
+        }
+    </script>
+
+
+</body>
+</html>
